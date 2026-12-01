@@ -1,0 +1,91 @@
+@import 'tailwindcss';
+
+/*
+ * NEXUS design tokens.
+ * Charcoal chrome that recedes behind the map; saturated hues are reserved
+ * for data (green = good/free-flow, amber = warning/slow, cyan = selection &
+ * transit, red = alerts/gridlock). Typeface: Overpass, the open-source
+ * descendant of Highway Gothic — the lettering of road signs.
+ */
+@theme {
+  --font-sans: 'Overpass Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'Overpass Mono Variable', ui-monospace, SFMono-Regular, monospace;
+
+  --color-char-950: #121417;
+  --color-char-900: #16181b;
+  --color-char-850: #1a1d20;
+  --color-char-800: #1e2125;
+  --color-char-750: #24272c;
+  --color-char-700: #2b2f35;
+  --color-char-600: #383d44;
+  --color-char-500: #4f555e;
+  --color-char-400: #6c737d;
+  --color-char-300: #8b929c;
+  --color-char-200: #b4bac3;
+  --color-char-100: #d9dde3;
+  --color-char-50: #eef0f3;
+
+  --color-go: #3ccf91;
+  --color-caution: #f0b44c;
+  --color-signal: #36c5e0;
+  --color-stop: #ef5b5b;
+
+  --color-land-res: #8a7b4f;
+  --color-land-com: #9a5b52;
+  --color-land-off: #8d6580;
+  --color-land-ind: #75689b;
+  --color-land-civ: #5d7699;
+  --color-land-park: #4f7a5b;
+
+  --text-2xs: 0.6875rem;
+  --text-2xs--line-height: 1rem;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+  body {
+    @apply bg-char-900 text-char-100 font-sans antialiased;
+    font-size: 13px;
+    font-feature-settings: 'tnum' 1;
+    overscroll-behavior: none;
+  }
+  button {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-signal);
+    outline-offset: 1px;
+  }
+  input[type='range'] {
+    accent-color: var(--color-signal);
+  }
+  ::selection {
+    background: color-mix(in srgb, var(--color-signal) 35%, transparent);
+  }
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-char-600) transparent;
+  }
+}
+
+@layer utilities {
+  .num {
+    font-variant-numeric: tabular-nums;
+  }
+  .hairline {
+    border-color: var(--color-char-700);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
